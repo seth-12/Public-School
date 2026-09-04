@@ -1,0 +1,222 @@
+<!-- The capital of Norway is Oslo -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Seth Chamberlain</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      color: #333333;
+    }
+
+    .profile-photo {
+      width: 250px;
+      max-width: 500px;
+      max-height: 500px;
+      float: right;
+      margin: 0 0 20px 20px;
+      border-radius: 4px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #0056b3;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .poem-box {
+      text-align: center;
+      margin: 15px auto;
+      padding: 15px;
+      width: fit-content;
+      font-style: italic;
+      background-color: #f9f9f9;
+      border-left: 4px solid #0056b3;
+    }
+
+    table {
+      border-collapse: collapse;
+      table-layout: fixed;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 15px;
+    }
+
+    th, td {
+      width: 16.66%;
+      text-align: left;
+      vertical-align: top;
+      padding: 6px;
+      font-size: 0.9rem;
+    }
+
+    .clearfix::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    /* Color coding for schedule classes */
+    .class-cs2420 { background-color: #e3f2fd; } /* Blue */
+    .class-cs2600 { background-color: #e8f5e9; } /* Green */
+    .online-courses {
+      margin-top: 15px;
+      max-width: 900px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+  STEP 1: HEADER AND PAGE TITLE
+  =========================================== -->
+  <div class="clearfix">
+    <img src="profile.jpg" alt="Photo of me" class="profile-photo">
+    <h1>Seth Chamberlain</h1>
+  </div>
+
+  <!-- ==========================================
+  STEP 2: PERSONAL INFO SECTION
+  =========================================== -->
+  <h2>Personal Info</h2>
+  <ul>
+    <li><b>Major:</b> Bachelor of Science in Web Design and Development</li>
+    <li><b>High School and Graduation Year:</b> Lone Peak High School, 2022</li>
+    <li><b>Current Year at UVU:</b> Junior</li>
+    <li><b>Favorite Ice Cream Flavor:</b> Neapolitan</li>
+  </ul>
+
+  <!-- ==========================================
+  STEP 3: TOP FIVE FAVORITES
+  =========================================== -->
+  <h2>My Five Favorite Books</h2>
+  <ol>
+    <li><i>Last Days of New Paris</i> by China Miéville</li>
+    <li><i>Perdido Street Station</i> by China Miéville</li>
+    <li><i>Dracula</i> by Bram Stoker</li>
+    <li><i>Coraline</i> by Neil Gaiman</li>
+    <li><i>Neverwhere</i> by Neil Gaiman</li>
+  </ol>
+
+  <!-- ==========================================
+  STEP 4: HAIKU OR SHORT POEM
+  =========================================== -->
+  <h2>Utah Mountain Morning</h2>
+  <div class="poem-box">
+    Sun climbs granite peaks,<br>
+    Cool crisp valley breeze whispers,<br>
+    Day begins anew.
+  </div>
+
+  <!-- ==========================================
+  STEP 5: PERSONAL INTERESTS ESSAY
+  =========================================== -->
+  <h2>My Personal Interests</h2>
+  
+  <p>I have always loved learning different computer programs. Not just programming languages, but 3D software as well. I've spent a lot of time with random projects in Blender.</p>
+
+  <p>I recently started golfing. It is a very difficult sport to get into. I have started to get the hang of it and it is quite addicting.</p>
+
+  <p>I love to read. My favorite author is China Miéville. His world building is unlike anything I've ever read.</p>
+
+  <!-- ==========================================
+  STEP 6: CLASS SCHEDULE TABLE
+  =========================================== -->
+  <h2>Class Schedule</h2>
+  <table border="1" cellpadding="3" cellspacing="3">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1:00 PM – 2:15 PM</td>
+        <td></td>
+        <td class="class-cs2420">
+          <b>CS 2420</b><br>
+          Intro to Algorithms &amp; Data Structures<br>
+          <i>SE - 402</i>
+        </td>
+        <td></td>
+        <td class="class-cs2420">
+          <b>CS 2420</b><br>
+          Intro to Algorithms &amp; Data Structures<br>
+          <i>SE - 402</i>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>2:15 PM – 5:30 PM</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>5:30 PM – 6:45 PM</td>
+        <td></td>
+        <td class="class-cs2600">
+          <b>CS 2600</b><br>
+          Computer Networks I<br>
+          <i>SE - 215</i>
+        </td>
+        <td></td>
+        <td class="class-cs2600">
+          <b>CS 2600</b><br>
+          Computer Networks I<br>
+          <i>SE - 215</i>
+        </td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="online-courses">
+    <h3>Online Classes</h3>
+    <ul>
+      <li><b>CS 2550:</b> Web Programming I (Online)</li>
+      <li><b>CS 2300:</b> Discrete Math Structures I (Online)</li>
+    </ul>
+  </div>
+
+<!--==================================================
+GITHUB SUBMISSION & SELF-EVALUATION
+==================================================
+
+GITHUB URL:  https://github.com/seth-12/Public-School
+
+--SELF GRADE--
+HEADER                  A
+PERSONAL INFO           A
+FAVE BOOKS              A
+HAIKU                   A
+ESSAY                   A
+SCHEDULE                A
+
+--EXTRA ITEMS COMPLETED-- (Minimum of 5)
+REPEATING BKG IMG (2pts)        NO
+CHANGE FONT (2pts)              YES
+RT ALIGN PHOTO (2pts)           YES
+INDENT/CENTER HAIKU (2pts)      YES
+TABLE-TEXT ALIGN (2pts)         YES
+TABLE-COLOR CODE (2pts)         YES
+TABLE-EQUAL COL WIDTH (2pts)    YES
+
+ADDITIONAL COMMENTS:
+- Single-line comment verifying Norway's capital (Oslo) is included on Line 1.
+==================================================
+-->
+</body>
+</html>
