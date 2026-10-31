@@ -1,0 +1,61 @@
+:root {
+    --body-bg: #181818;
+    --main-bg: #222222;
+    --aside-bg: #1a1a1a;
+    --footer-bg: #111111;
+    --card-bg: #2c2c2c;
+    --text-color: #f0f0f0;
+    --nav-color: #f0f0f0;
+    --primary-green: #66bb6a;
+    --border-color: #444;
+    --main-font: Georgia, serif;
+    --section-margin: 65px;
+    --main-padding: 50px;
+    --gap-size: 25px;
+}
+
+body {
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+}
+
+.grid-container {
+    grid-template-areas:
+        "header header"
+        "main aside"
+        "footer footer";
+    grid-template-columns: 1fr 250px;
+}
+
+aside {
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+figcaption {
+    color: #bbb;
+}
+
+.contact-info a {
+    color: var(--primary-green);
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "aside"
+            "main"
+            "footer";
+    }
+    aside {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}

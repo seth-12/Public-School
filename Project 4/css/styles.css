@@ -1,0 +1,211 @@
+:root {
+    --body-bg: #f9f9f9;
+    --main-bg: #ffffff;
+    --aside-bg: #eceff1;
+    --footer-bg: #263238;
+    --card-bg: #f1f8e9;
+    --card-border: #c5e1a5;
+    --text-color: #333;
+    --nav-color: #263238;
+    --primary-green: #2E7D32;
+    --border-color: #ddd;
+    --main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --section-margin: 50px;
+    --main-padding: 40px;
+    --gap-size: 20px;
+}
+
+/* --- Global Reset & Basics --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--main-font);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--body-bg);
+}
+
+/* --- Grid Skeleton & Layout --- */
+.grid-container {
+    display: grid;
+    /* Main Layout Grid Setup */
+    grid-template-areas:
+        "header header"
+        "aside main"
+        "footer footer";
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+/* Connect semantic containers to the grid skeleton */
+header { grid-area: header; }
+aside  { grid-area: aside; }
+main   { grid-area: main; }
+footer { grid-area: footer; }
+
+
+/* --- Internal Flexbox Alignments --- */
+/* 1. Flexbox container for Nav Menu */
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+/* 2. Flexbox container for the Cards */
+.cards-container {
+    display: flex;
+    gap: var(--gap-size);
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* 3. Flexbox container for Gallery Images */
+.gallery-container {
+    display: flex;
+    gap: var(--gap-size);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-top: 15px;
+}
+
+/* 4. Flexbox container for the Contact Address */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-style: normal;
+    background-color: var(--main-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+}
+
+/* All <section> elements must use flex-direction: column */
+section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--section-margin);
+    scroll-margin-top: 30px; /* Helps anchor links avoid overlapping with top edge */
+}
+
+
+/* --- Navigation Menu --- */
+aside {
+    background-color: var(--aside-bg);
+    padding: 30px 20px;
+    border-right: 1px solid var(--border-color);
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--nav-color);
+    font-weight: bold;
+    padding: 12px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    background-color: var(--primary-green);
+    color: white;
+    transform: translateX(5px);
+}
+
+
+/* --- Section Content & Specifics --- */
+main {
+    padding: var(--main-padding);
+    background-color: var(--main-bg);
+}
+
+h2 {
+    color: var(--primary-green);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* The .card elements */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+/* Gallery specifics */
+.gallery-container img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #555;
+    font-style: italic;
+}
+
+
+/* --- Advanced Styling Combinations --- */
+header {
+    /* Advanced Styling: linear-gradient and background-size cover */
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.9)), 
+                url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    /* Advanced Styling: text-shadow */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#theme-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: var(--nav-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    background-color: var(--footer-bg);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "aside"
+            "main"
+            "footer";
+    }
+    aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}   
