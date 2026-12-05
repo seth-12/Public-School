@@ -1,0 +1,226 @@
+<!-- Capital of Utah: Salt Lake City -->
+<!DOCTYPE html>
+<!--
+  CS 2550 – Project 5: Visitor Form
+  File: index.html
+  Github Link: https://github.com/seth-12/Public-School
+  Disclosure: Built on my Project 4 site. Project 5 changes were drafted with
+  AI assistance (Claude Code, Claude Opus 5.5).
+
+  Changes this round:
+  - Moved the long header comment below the DOCTYPE (only the one-line
+    Utah answer required by the brief stays above it).
+  - Sections are shown/hidden one at a time (js/page.js) instead of all
+    being visible and scrolled to.
+  - Added "Log Visit" nav item + Visitor Registration Form section.
+  - Removed the inline <script>; all JS lives in js/.
+  - styles.css renamed to main.css.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Parks Explorer</title>
+    <link rel="stylesheet" href="css/main.css">
+    <!-- css/theme.css is added/removed by js/page.js when the theme is toggled -->
+</head>
+
+<body class="grid-container">
+
+    <header>
+        <h1>National Parks Explorer</h1>
+        <p>Discover the beauty of the great outdoors</p>
+        <button type="button" id="theme-toggle" aria-pressed="false">Toggle Theme</button>
+    </header>
+
+    <aside>
+        <nav aria-label="Main">
+            <ul id="mainNav">
+                <li><a href="#home" data-section="home" aria-current="page">Home</a></li>
+                <li><a href="#gallery" data-section="gallery">Gallery</a></li>
+                <li><a href="#media" data-section="media">Media</a></li>
+                <li><a href="#contact" data-section="contact">Contact</a></li>
+                <li><a href="#visit" data-section="visit">Log Visit</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="page-section">
+            <h2 tabindex="-1">Welcome to the Parks</h2>
+            <p>Our national parks are a treasure trove of ecological diversity, stunning landscapes, and unforgettable experiences. Below are a few highlights to start your journey.</p>
+
+            <div class="cards-container">
+                <article class="card">
+                    <h3>Yosemite</h3>
+                    <details>
+                        <summary>Learn More</summary>
+                        <p>Famous for its giant, ancient sequoia trees, and for Tunnel View, the iconic vista of towering Bridalveil Fall and the granite cliffs of El Capitan and Half Dome.</p>
+                    </details>
+                </article>
+
+                <article class="card">
+                    <h3>Yellowstone</h3>
+                    <details>
+                        <summary>Learn More</summary>
+                        <p>Widely held to be the first national park in the world, known for its wildlife and its many geothermal features, especially Old Faithful geyser.</p>
+                    </details>
+                </article>
+
+                <article class="card">
+                    <h3>Grand Canyon</h3>
+                    <details>
+                        <summary>Learn More</summary>
+                        <p>A natural wonder characterized by its immense size and its intricate and colorful landscape, carved over millions of years by the Colorado River.</p>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="page-section" hidden>
+            <h2 tabindex="-1">Park Gallery</h2>
+            <div class="gallery-container">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1516934522851-99cbdfb04d60?auto=format&fit=crop&w=400&q=80" alt="Yosemite Valley at Dawn">
+                    <figcaption>Yosemite Valley at Dawn</figcaption>
+                </figure>
+
+                <img src="https://images.unsplash.com/photo-1549887552-cb1071d3e5ca?auto=format&fit=crop&w=400&q=80" alt="Yellowstone Geyser">
+                <img src="https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=400&q=80" alt="Grand Canyon Overlook">
+            </div>
+        </section>
+
+        <!-- Media Section -->
+        <section id="media" class="page-section" hidden>
+            <h2 tabindex="-1">Featured Video: Exploring the Wild</h2>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/V66bNtvB7EA" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section" hidden>
+            <h2 tabindex="-1">Contact Us</h2>
+            <address class="contact-info">
+                <span><strong>Email:</strong> <a href="mailto:info@nationalparks.example.com">info@nationalparks.example.com</a></span>
+                <span><strong>Phone:</strong> <a href="tel:+15551234567">(555) 123-4567</a></span>
+                <span><strong>Address:</strong> 123 Nature Trail, Forest City, CA 90210</span>
+            </address>
+        </section>
+
+        <!-- Log Visit Section: visitor registration form -->
+        <section id="visit" class="page-section" hidden>
+            <h2 tabindex="-1">Log Your Visit</h2>
+
+            <form id="myform" class="visitor-form" novalidate>
+                <p class="form-note">All fields are required except Comments.</p>
+                <ul class="form-grid">
+                    <li class="half">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" name="firstName" autocomplete="given-name"
+                               placeholder="Jane" aria-describedby="firstNameError">
+                        <div class="errorMsg" id="firstNameError"></div>
+                    </li>
+                    <li class="half">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" name="lastName" autocomplete="family-name"
+                               placeholder="Doe" aria-describedby="lastNameError">
+                        <div class="errorMsg" id="lastNameError"></div>
+                    </li>
+
+                    <li class="full">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" autocomplete="street-address"
+                               placeholder="123 Main St" aria-describedby="addressError">
+                        <div class="errorMsg" id="addressError"></div>
+                    </li>
+
+                    <li class="wide">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" autocomplete="address-level2"
+                               placeholder="Orem" aria-describedby="cityError">
+                        <div class="errorMsg" id="cityError"></div>
+                    </li>
+                    <li class="narrow">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" autocomplete="address-level1"
+                               maxlength="2" placeholder="UT" aria-describedby="stateError">
+                        <div class="errorMsg" id="stateError"></div>
+                    </li>
+                    <li class="narrow">
+                        <label for="zip">ZIP code</label>
+                        <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
+                               placeholder="84058" aria-describedby="zipError">
+                        <div class="errorMsg" id="zipError"></div>
+                    </li>
+
+                    <li class="half">
+                        <label for="phone">Cell phone</label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel"
+                               placeholder="801-555-1234" aria-describedby="phoneError">
+                        <div class="errorMsg" id="phoneError"></div>
+                    </li>
+                    <li class="half">
+                        <label for="email">Email</label>
+                        <input type="text" id="email" name="email" autocomplete="email" inputmode="email"
+                               placeholder="you@example.com" aria-describedby="emailError">
+                        <div class="errorMsg" id="emailError"></div>
+                    </li>
+
+                    <li class="full">
+                        <label for="foundBy">How did you find my page?</label>
+                        <select id="foundBy" name="foundBy" aria-describedby="foundByError">
+                            <option value="">-- Choose one --</option>
+                            <option value="class">From CS 2550</option>
+                            <option value="link">A link on another site</option>
+                            <option value="search">Search engine</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="errorMsg" id="foundByError"></div>
+                    </li>
+
+                    <li class="full">
+                        <fieldset id="sources" class="checkbox-group" aria-describedby="sourcesError">
+                            <legend>Where have you heard about national parks? (check at least one)</legend>
+                            <label><input type="checkbox" name="sources" value="internet"> Internet</label>
+                            <label><input type="checkbox" name="sources" value="friend"> Friend</label>
+                            <label><input type="checkbox" name="sources" value="google"> Google</label>
+                            <label><input type="checkbox" name="sources" value="visited"> I've visited one</label>
+                        </fieldset>
+                        <div class="errorMsg" id="sourcesError"></div>
+                    </li>
+
+                    <li class="full">
+                        <label for="comments">Comments <span class="optional">(optional)</span></label>
+                        <textarea id="comments" name="comments" rows="4"
+                                  placeholder="Favorite park? Feedback on the site?"></textarea>
+                    </li>
+
+                    <li class="full actions">
+                        <button type="submit" id="submitBtn">Log My Visit</button>
+                    </li>
+                </ul>
+            </form>
+
+            <div id="thankYou" class="thank-you" role="status" tabindex="-1" hidden>
+                <h3>Thanks for visiting, <span id="thankYouName"></span>!</h3>
+                <p>Your visit has been logged. (Nothing is actually saved in this version.) Happy trails!</p>
+                <button type="button" id="logAnother">Log another visit</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 National Parks Explorer. Responsive Website Project.</p>
+    </footer>
+
+    <!-- Order matters: page.js and validation.js define functions main.js uses. -->
+    <script src="js/page.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,549 @@
+/*
+  CS 2550 – Project 5
+  File: css/main.css (renamed from styles.css in Project 4)
+  Disclosure: Base layout is my Project 4 CSS. Project 5 additions were
+  drafted with AI assistance (Claude Code, Claude Opus 5.5).
+
+  CHANGES THIS ROUND:
+  - Added [hidden] { display: none !important; } – without it, the existing
+    `section { display: flex; }` rule overrode the hidden attribute and every
+    section stayed visible.
+  - Added form variables (input, error, valid, focus colors) to :root so
+    theme.css can override them for the dark theme.
+  - Added the Visitor Registration Form, laid out with FlexBox (.form-grid).
+  - Added error display rules driven by the was-validated class + :invalid.
+  - Added active nav link style (aria-current) and focus outlines.
+  - Made the video iframe responsive (it overflowed on narrow screens).
+  - Added a mobile breakpoint (<= 600px) that stacks the form in one column.
+*/
+
+:root {
+    --body-bg: #f9f9f9;
+    --main-bg: #ffffff;
+    --aside-bg: #eceff1;
+    --footer-bg: #263238;
+    --card-bg: #f1f8e9;
+    --card-border: #c5e1a5;
+    --text-color: #333;
+    --muted-color: #5f6b66;
+    --nav-color: #263238;
+    --primary-green: #2E7D32;
+    --primary-green-dark: #1B5E20;
+    --border-color: #ddd;
+    --main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --section-margin: 50px;
+    --main-padding: 40px;
+    --gap-size: 20px;
+
+    /* Project 5: form colors */
+    --input-bg: #ffffff;
+    --input-border: #b0bec5;
+    --focus-ring: rgba(46, 125, 50, 0.35);
+    --error-color: #c62828;
+    --error-bg: #fdecea;
+    --valid-color: #2E7D32;
+    --button-text: #ffffff;
+    --thanks-bg: linear-gradient(135deg, #f1f8e9 0%, #e0f2f1 100%);
+}
+
+/* --- Global Reset & Basics --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--main-font);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--body-bg);
+}
+
+/* The hidden attribute must beat `section { display: flex; }` below. */
+[hidden] {
+    display: none !important;
+}
+
+/* --- Grid Skeleton & Layout --- */
+.grid-container {
+    display: grid;
+    /* Main Layout Grid Setup */
+    grid-template-areas:
+        "header header"
+        "aside main"
+        "footer footer";
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Connect semantic containers to the grid skeleton */
+header { grid-area: header; }
+aside  { grid-area: aside; }
+main   { grid-area: main; }
+footer { grid-area: footer; }
+
+
+/* --- Internal Flexbox Alignments --- */
+/* 1. Flexbox container for Nav Menu */
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+/* 2. Flexbox container for the Cards */
+.cards-container {
+    display: flex;
+    gap: var(--gap-size);
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* 3. Flexbox container for Gallery Images */
+.gallery-container {
+    display: flex;
+    gap: var(--gap-size);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-top: 15px;
+}
+
+/* 4. Flexbox container for the Contact Address */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-style: normal;
+    background-color: var(--main-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+}
+
+/* All <section> elements must use flex-direction: column */
+section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--section-margin);
+    scroll-margin-top: 30px;
+}
+
+
+/* --- Navigation Menu --- */
+aside {
+    background-color: var(--aside-bg);
+    padding: 30px 20px;
+    border-right: 1px solid var(--border-color);
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--nav-color);
+    font-weight: bold;
+    padding: 12px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+nav a:hover {
+    transform: translateX(5px);
+}
+
+nav a:focus-visible {
+    outline: 3px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+
+/* --- Section Content & Specifics --- */
+main {
+    padding: var(--main-padding);
+    background-color: var(--main-bg);
+    min-width: 0; /* lets the grid column shrink instead of overflowing */
+}
+
+h2 {
+    color: var(--primary-green);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* h2s get focus (tabindex="-1") when a section opens; no box needed. */
+h2:focus {
+    outline: none;
+}
+
+/* The .card elements */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Gallery specifics */
+.gallery-container img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #555;
+    font-style: italic;
+}
+
+/* Video: keep 16:9 and never wider than the column */
+.video-container {
+    margin-top: 15px;
+}
+
+.video-container iframe {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+}
+
+
+/* --- Advanced Styling Combinations --- */
+header {
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.9)),
+                url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#theme-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: var(--nav-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#theme-toggle:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+footer {
+    background-color: var(--footer-bg);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+
+/* =========================================================
+   Project 5: Visitor Registration Form (FlexBox layout)
+   ========================================================= */
+.form-note {
+    margin: 15px 0;
+    color: var(--muted-color);
+}
+
+.visitor-form {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* The <ul> is a wrapping flex row; each <li> picks a width with flex-basis. */
+.form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 20px;
+    list-style: none;
+}
+
+/* Each <li> is a flex column: label, input, error message. */
+.form-grid > li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.form-grid > .full   { flex: 1 1 100%; }
+.form-grid > .half   { flex: 1 1 calc(50% - 20px); }
+.form-grid > .wide   { flex: 2 1 200px; }
+.form-grid > .narrow { flex: 1 1 100px; }
+
+.form-grid label,
+.checkbox-group legend {
+    font-weight: bold;
+    color: var(--nav-color);
+}
+
+.optional {
+    font-weight: normal;
+    color: var(--muted-color);
+}
+
+.visitor-form input[type="text"],
+.visitor-form input[type="tel"],
+.visitor-form select,
+.visitor-form textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visitor-form textarea {
+    resize: vertical;
+}
+
+.visitor-form input:focus,
+.visitor-form select:focus,
+.visitor-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Checkbox group */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 12px 16px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+}
+
+.checkbox-group legend {
+    padding: 0 6px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-green);
+}
+
+.checkbox-group input:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* ---------- Validation display (from the assignment spec) ---------- */
+/* only show error info once 'was-validated' has been added to the input */
+input.was-validated:invalid,
+select.was-validated:invalid {
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+input.was-validated:invalid ~ div,
+select.was-validated:invalid ~ div,
+fieldset.was-validated:invalid ~ div {
+    display: block;
+}
+
+/* hide error divs otherwise – ~ selects sibling divs of the input */
+input:valid ~ div,
+select:valid ~ div,
+fieldset:valid ~ div {
+    display: none;
+}
+
+input:invalid ~ div,
+select:invalid ~ div,
+fieldset:invalid ~ div {
+    display: none;
+}
+
+/* Checked-and-valid fields get a green border. */
+.visitor-form input.was-validated:valid,
+.visitor-form select.was-validated:valid,
+fieldset.was-validated:valid {
+    border-color: var(--valid-color);
+}
+
+fieldset.was-validated:invalid {
+    border-color: var(--error-color);
+}
+
+.errorMsg {
+    font-size: 0.9em;
+    color: var(--error-color);
+    background-color: var(--error-bg);
+    border-left: 3px solid var(--error-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+.errorMsg::before {
+    content: "⚠ ";
+}
+
+/* ---------- Buttons ---------- */
+#submitBtn,
+#logAnother {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    color: var(--button-text);
+    background-color: var(--primary-green);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#submitBtn:hover,
+#logAnother:hover {
+    background-color: var(--primary-green-dark);
+}
+
+#submitBtn:active,
+#logAnother:active {
+    transform: translateY(1px);
+}
+
+#submitBtn:focus-visible,
+#logAnother:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.form-grid > .actions {
+    align-items: flex-end;
+}
+
+/* ---------- Thank-you message ---------- */
+.thank-you {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--thanks-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.thank-you h3 {
+    color: var(--primary-green);
+}
+
+.thank-you h3::before {
+    content: "🌲 ";
+}
+
+.thank-you:focus {
+    outline: 3px solid var(--focus-ring);
+}
+
+
+/* --- Tablet: one column grid (<= 768px) --- */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "aside"
+            "main"
+            "footer";
+        grid-template-rows: auto;
+    }
+    aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}
+
+/* --- Mobile (<= 600px) – extra credit --- */
+@media (max-width: 600px) {
+    :root {
+        --main-padding: 20px;
+    }
+
+    header {
+        padding: 35px 15px;
+    }
+
+    /* Nav becomes a wrapping row of buttons so it doesn't eat the screen. */
+    nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    aside {
+        padding: 15px;
+    }
+
+    .visitor-form {
+        padding: 15px;
+    }
+
+    /* Every field takes the full width. */
+    .form-grid > .half,
+    .form-grid > .wide,
+    .form-grid > .narrow {
+        flex-basis: 100%;
+    }
+
+    .checkbox-group {
+        flex-direction: column;
+    }
+
+    .form-grid > .actions {
+        align-items: stretch;
+    }
+
+    #submitBtn {
+        width: 100%;
+    }
+}
