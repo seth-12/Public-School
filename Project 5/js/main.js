@@ -2,6 +2,7 @@
 /*
   CS 2550 – Project 5
   File: js/main.js
+  https://github.com/seth-12/Public-School
   https://seth-12.github.io/Public-School/Project%205/#home
   Purpose: entry point – starts the page and wires the visitor form to the
   validation library.
